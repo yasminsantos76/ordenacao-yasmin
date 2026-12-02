@@ -88,6 +88,7 @@ int main(void) {
     testaMetricas("insertion", "ordenado", insertionSort, ordenado, 5, 4, 0);
 
     testaAlgoritmo("merge", mergeSort);
+    testaAlgoritmo("quick", quickSort);
     /* TODO: adicione aqui as chamadas dos demais algoritmos, à medida que os implementar */
 
     if (falhas > 0) {
