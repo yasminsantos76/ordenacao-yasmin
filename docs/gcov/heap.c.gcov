@@ -1,0 +1,45 @@
+        -:    0:Source:src/avancados/heap.c
+        -:    1:#include "../algoritmos.h"
+        -:    2:
+   372845:    3:static void troca(int v[], int i, int j, Metricas *m) {
+   372845:    4:    int aux = v[i];
+   372845:    5:    v[i] = v[j];
+   372845:    6:    v[j] = aux;
+   372845:    7:    m->trocas++;
+   372845:    8:}
+        -:    9:
+   387862:   10:static void heapify(int v[], int n, int i, Metricas *m) {
+   387862:   11:    int maior = i;
+   387862:   12:    int esq = 2 * i + 1;
+   387862:   13:    int dir = 2 * i + 2;
+        -:   14:
+   387862:   15:    if (esq < n) {
+   353372:   16:        m->comparacoes++;
+   353372:   17:        if (v[esq] > v[maior])
+   335211:   18:            maior = esq;
+        -:   19:    }
+        -:   20:
+   387862:   21:    if (dir < n) {
+   353182:   22:        m->comparacoes++;
+   353182:   23:        if (v[dir] > v[maior])
+   165211:   24:            maior = dir;
+        -:   25:    }
+        -:   26:
+   387862:   27:    if (maior != i) {
+   342819:   28:        troca(v, i, maior, m);
+   342819:   29:        heapify(v, n, maior, m);
+        -:   30:    }
+   387862:   31:}
+        -:   32:
+       13:   33:void heapSort(int v[], int n, Metricas *m) {
+       13:   34:    if (n < 2)
+        2:   35:        return;
+        -:   36:
+    15028:   37:    for (int i = n / 2 - 1; i >= 0; i--)
+    15017:   38:        heapify(v, n, i, m);
+        -:   39:
+    30037:   40:    for (int i = n - 1; i > 0; i--) {
+    30026:   41:        troca(v, 0, i, m);
+    30026:   42:        heapify(v, i, 0, m);
+        -:   43:    }
+        -:   44:}
