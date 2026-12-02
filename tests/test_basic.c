@@ -89,6 +89,7 @@ int main(void) {
 
     testaAlgoritmo("merge", mergeSort);
     testaAlgoritmo("quick", quickSort);
+    testaAlgoritmo("heap", heapSort);
     /* TODO: adicione aqui as chamadas dos demais algoritmos, à medida que os implementar */
 
     if (falhas > 0) {
