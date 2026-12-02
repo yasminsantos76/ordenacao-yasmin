@@ -15,13 +15,16 @@ ALG_SRCS = src/basicos/bubble.c src/basicos/selection.c src/basicos/insertion.c 
 
 SRCS = src/main.c $(ALG_SRCS)
 TEST_SRCS = tests/test_basic.c $(ALG_SRCS)
+BENCH_SRCS = src/bench.c $(ALG_SRCS)
 
 OBJS = $(SRCS:.c=.o)
 TEST_OBJS = $(TEST_SRCS:.c=.o)
-ALL_OBJS = $(sort $(OBJS) $(TEST_OBJS))
+BENCH_OBJS = $(BENCH_SRCS:.c=.o)
+ALL_OBJS = $(sort $(OBJS) $(TEST_OBJS) $(BENCH_OBJS))
 
 TARGET = sort_main
 TEST_TARGET = test_basic
+BENCH_TARGET = bench_sort
 
 all: $(TARGET)
 
@@ -31,11 +34,19 @@ $(TARGET): $(OBJS)
 $(TEST_TARGET): $(TEST_OBJS)
 	$(CC) $(CFLAGS) -o $@ $^
 
+$(BENCH_TARGET): $(BENCH_OBJS)
+	$(CC) $(CFLAGS) -o $@ $^
+
 %.o: %.c
 	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
 
 test: $(TEST_TARGET)
 	./$(TEST_TARGET)
+
+# Benchmark: gera a tabela de tempos, comparações e trocas em CSV
+bench: $(BENCH_TARGET)
+	./$(BENCH_TARGET) > docs/resultados.csv
+	@echo "Resultados gravados em docs/resultados.csv"
 
 # Cobertura
 coverage: CFLAGS = $(WARN) $(GCOV_FLAGS)
@@ -61,9 +72,9 @@ cppcheck:
 	@echo "Resultado em docs/cppcheck_bruto.txt"
 
 clean:
-	rm -f $(TARGET) $(TEST_TARGET) sort_profile $(ALL_OBJS) $(ALL_OBJS:.o=.d) *.gcov gmon.out
+	rm -f $(TARGET) $(TEST_TARGET) $(BENCH_TARGET) sort_profile $(ALL_OBJS) $(ALL_OBJS:.o=.d) *.gcov gmon.out
 	find . \( -name '*.gcda' -o -name '*.gcno' \) -delete
 
-.PHONY: all test coverage profile cppcheck clean
+.PHONY: all test bench coverage profile cppcheck clean
 
 -include $(ALL_OBJS:.o=.d)
